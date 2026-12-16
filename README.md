@@ -24,3 +24,16 @@ Python, Flask, MySQL (MariaDB), HTML, CSS
 - `bank_statement.csv`: sample bank statement
 - `templates/index.html`: web page
 - `ShopTally.ipynb`: Colab notebook with database setup and step-by-step build.
+
+## How to run
+
+**Easiest way (Google Colab):**
+1. Open `ShopTally.ipynb` in Google Colab.
+2. Run the cells from top to bottom. It installs MariaDB, creates the database and sample bills, and starts the Flask app.
+3. Upload `bank_statement.csv` on the web page to see the Paid, Pending, Double and Wrong Amount results.
+
+**On your own computer:**
+1. Install Python and MySQL or MariaDB.
+2. Install the libraries: `pip install -r requirements.txt`
+3. Create the database `shoptally` and a `bills` table (see the SQL cells in `ShopTally.ipynb`).
+4. Run `python app.py` and open the local address shown in the terminal.
