@@ -22,6 +22,9 @@ A small Flask web app that compares a shop's bill list with a bank statement (CS
 ## Tech Stack
 Python, Flask, MySQL (MariaDB), HTML, CSS, JavaScript
 
+## Screenshot
+![ShopTally output](shoptally-output.jpg)
+
 ## Files
 - `app.py`: Flask web app
 - `matcher.py`: matching logic
