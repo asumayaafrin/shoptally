@@ -2,10 +2,17 @@
 
 A small Flask web app that compares a shop's bill list with a bank statement (CSV) and shows which bills are **Paid**, **Pending**, **Double** or **Wrong Amount**.
 
+## Features
+- Matches payments to bills by customer name using a hashmap (Python dictionary).
+- If the name does not match, it matches by **amount + date**: same amount, paid within 7 days of the bill date. It matches only when exactly one bill fits, to avoid wrong matches.
+- Shows a **Matched By** column (Name or Amount + Date) for every bill.
+- Dashboard with Total Billed, Collected, Pending and Issues.
+- JavaScript filter buttons (All, Paid, Pending, Double, Wrong Amount).
+- Tested with 5000 generated bills: matching took under 0.5 seconds in Google Colab.
+
 ## How it works
 - Bills are stored in a MySQL database.
 - The user uploads a bank statement CSV (date, UTR, amount, narration).
-- Payments are matched to bills by customer name using a hashmap (Python dictionary).
 - Status rules:
   - **PENDING**: no payment found
   - **DOUBLE**: the same UTR appears more than once
@@ -13,17 +20,14 @@ A small Flask web app that compares a shop's bill list with a bank statement (CS
   - **PAID**: amount matches
 
 ## Tech Stack
-Python, Flask, MySQL (MariaDB), HTML, CSS
-
-## Screenshot
-![ShopTally output](shoptally-output.jpg)
+Python, Flask, MySQL (MariaDB), HTML, CSS, JavaScript
 
 ## Files
 - `app.py`: Flask web app
 - `matcher.py`: matching logic
 - `bank_statement.csv`: sample bank statement
 - `templates/index.html`: web page
-- `ShopTally.ipynb`: Colab notebook with database setup and step-by-step build.
+- `ShopTally.ipynb`: Colab notebook with database setup and step-by-step build
 
 ## How to run
 
