@@ -10,6 +10,12 @@
   .PENDING { background: #fff3cd; }
   .DOUBLE { background: #f8d7da; }
   .WRONG { background: #ffe5b4; }
+  .cards { display: flex; gap: 12px; margin-top: 20px; }
+  .card { border: 1px solid #ccc; border-radius: 6px; padding: 10px 18px; min-width: 120px; }
+  .card h3 { margin: 0; font-size: 22px; }
+  .card p { margin: 4px 0 0; color: #555; }
+  .filters { margin-top: 20px; }
+  .filters button { margin-right: 6px; padding: 6px 12px; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -20,8 +26,21 @@
   <button type="submit">Match</button>
 </form>
 {% if results %}
+<div class="cards">
+  <div class="card"><h3>{{ summary.billed }}</h3><p>Total Billed</p></div>
+  <div class="card"><h3>{{ summary.collected }}</h3><p>Collected</p></div>
+  <div class="card"><h3>{{ summary.pending }}</h3><p>Pending</p></div>
+  <div class="card"><h3>{{ summary.issues }}</h3><p>Issues</p></div>
+</div>
+<div class="filters">
+  <button onclick="filterRows('ALL')">All</button>
+  <button onclick="filterRows('PAID')">Paid</button>
+  <button onclick="filterRows('PENDING')">Pending</button>
+  <button onclick="filterRows('DOUBLE')">Double</button>
+  <button onclick="filterRows('WRONG')">Wrong Amount</button>
+</div>
 <table>
-  <tr><th>Bill</th><th>Customer</th><th>Bill Amount</th><th>Paid</th><th>Status</th></tr>
+  <tr><th>Bill</th><th>Customer</th><th>Bill Amount</th><th>Paid</th><th>Status</th><th>Matched By</th></tr>
   {% for r in results %}
   <tr class="{{ r.status.split()[0] }}">
     <td>{{ r.bill_id }}</td>
@@ -29,10 +48,22 @@
     <td>{{ r.bill_amount }}</td>
     <td>{{ r.paid_total }}</td>
     <td>{{ r.status }}</td>
+    <td>{{ r.matched_by }}</td>
   </tr>
   {% endfor %}
 </table>
 <p>Unmatched payments: {{ unmatched|length }}</p>
 {% endif %}
+<script>
+function filterRows(status) {
+  document.querySelectorAll("tr[class]").forEach(function (row) {
+    if (status === "ALL" || row.classList.contains(status)) {
+      row.style.display = "";
+    } else {
+      row.style.display = "none";
+    }
+  });
+}
+</script>
 </body>
 </html>
